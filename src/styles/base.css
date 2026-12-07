@@ -1,0 +1,73 @@
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--nav-h); }
+html:not(.lenis) { scroll-behavior: smooth; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--f-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--pass); outline-offset: 3px; border-radius: 2px; }
+::selection { background: var(--pass); color: var(--pass-ink); }
+
+h1, h2, h3 { font-family: var(--f-display); margin: 0; line-height: 0.95; text-wrap: balance; font-weight: 700; }
+h2 { font-size: clamp(40px, 7vw, 104px); letter-spacing: -0.035em; font-stretch: 78%; font-weight: 750; }
+h2 em, .big em { font-style: normal; color: var(--pass); font-weight: 300; font-stretch: 100%; }
+h3 { font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.02em; line-height: 1.02; }
+p { margin: 0; }
+.dim { color: var(--dim); font-size: 15px; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 100; background: var(--pass); color: var(--pass-ink); padding: 10px 14px; font-weight: 600; text-decoration: none; transition: top .2s; }
+.skip:focus { top: 12px; }
+
+/* fixed WebGL layer: sits under all content, never takes pointer events */
+#gl { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; }
+#gl canvas { width: 100%; height: 100%; display: block; }
+main, footer { position: relative; z-index: 1; }
+
+/* the lime verification line: page scroll progress */
+.spine { position: fixed; left: 0; top: 0; bottom: 0; width: 2px; z-index: 30; background: var(--rule); }
+.spine i { display: block; width: 100%; height: 100%; background: var(--pass); transform-origin: top; transform: scaleY(0); box-shadow: 0 0 12px var(--pass); }
+
+.kicker { font: 500 12px/1 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--pass); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+.kicker::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 22px; border: 1px solid var(--rule-2); border-radius: 999px;
+  text-decoration: none; font: 500 15px var(--f-body); color: var(--ink);
+  background: rgba(12, 15, 21, 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: background .25s, border-color .25s, color .25s, transform .25s var(--ease);
+  will-change: transform;
+}
+.btn:hover { border-color: var(--ink); }
+.btn.primary { background: var(--pass); color: var(--pass-ink); border-color: var(--pass); font-weight: 600; }
+.btn.primary:hover { background: var(--ink); border-color: var(--ink); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span, .skills dd span {
+  font: 500 12px/1 var(--f-mono); letter-spacing: 0.02em; color: var(--soft);
+  border: 1px solid var(--rule-2); padding: 7px 10px; border-radius: 999px;
+}
+.badge { font: 500 11px/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 9px; border: 1px solid var(--rule-2); color: var(--soft); border-radius: 4px; white-space: nowrap; }
+.badge.pass { color: var(--pass); border-color: color-mix(in srgb, var(--pass) 45%, transparent); }
+.go { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: auto; }
+.go a { font-weight: 600; color: var(--pass); text-decoration: none; padding: 10px 0; }
+.go a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.private { font: 500 13px var(--f-mono); color: var(--dim); padding: 10px 0; }
+
+/* motion hooks: only hide things when JS has said motion is on */
+.motion [data-reveal] { opacity: 0; transform: translateY(32px); }
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.lenis) { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
