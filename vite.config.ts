@@ -1,9 +1,9 @@
 import { defineConfig } from "vite";
 import { resolve } from "node:path";
 
-// Absolute URLs for social cards: Vercel exposes the production domain at build time.
-const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
-const SITE_URL = process.env.SITE_URL || (host ? `https://${host}` : "");
+// Absolute URLs for social cards and JSON-LD. The canonical site is portfolio-main-akshay.vercel.app;
+// set SITE_URL in Vercel if a custom domain is added later.
+const SITE_URL = process.env.SITE_URL || "https://portfolio-main-akshay.vercel.app";
 
 export default defineConfig({
   plugins: [{ name: "site-url", transformIndexHtml: (html) => html.replaceAll("%SITE_URL%", SITE_URL) }],

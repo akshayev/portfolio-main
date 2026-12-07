@@ -23,6 +23,6 @@ npm run preview    # serve dist/ on http://localhost:4173
 ```
 
 ## Deploy (Vercel)
-`vercel.json` sets the Vite framework, `npm run build` and `dist`. Social-card URLs use `VERCEL_PROJECT_PRODUCTION_URL` at build time, or set `SITE_URL` to a custom domain.
+`vercel.json` sets the Vite framework, `npm run build` and `dist`. Live at https://portfolio-main-akshay.vercel.app (Vercel project `portfolio-main-akshay`). Social-card and canonical URLs default to it; set `SITE_URL` in Vercel if a custom domain is added.
 
 The previous Next.js version is on the `legacy-nextjs` branch.
