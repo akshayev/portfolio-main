@@ -1,0 +1,25 @@
+/* Signal Observatory: pass is lime, fail is coral, everything else is instrument grey. */
+:root {
+  --bg: #07080b;
+  --bg-2: #0c0f15;
+  --fog: #0e1422;
+  --ink: #ece8df;
+  --soft: #9aa3ae;
+  --dim: #8a939e;
+  --rule: rgba(236, 232, 223, 0.1);
+  --rule-2: rgba(236, 232, 223, 0.18);
+  --pass: #c8ff4d;
+  --pass-ink: #0b1200;
+  --fail: #ff5a3c;
+  --glass: rgba(12, 15, 21, 0.72);
+
+  --f-display: "Bricolage Grotesque Variable", "Bricolage Fallback", "Arial Narrow", sans-serif;
+  --f-body: "Geist Variable", "Geist Fallback", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --pad: clamp(18px, 5vw, 72px);
+  --max: 1320px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --nav-h: 64px;
+  color-scheme: dark;
+}
